@@ -1,0 +1,31 @@
+# ── Gradle ──
+.gradle/
+build/
+app/build/
+captures/
+local.properties
+
+# ── Android Studio / IntelliJ ──
+.idea/
+*.iml
+.idea/caches/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.navigation/
+
+# ── Signing (কখনো GitHub-এ পুশ করবেন না!) ──
+*.jks
+*.keystore
+keystore.properties
+key.properties
+
+# ── OS files ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs / temp ──
+*.log
+*.tmp
+.kotlin/

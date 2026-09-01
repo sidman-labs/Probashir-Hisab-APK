@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>প্রবাসীর হিসাব</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary: #1565C0;
+  --primary-dark: #0D47A1;
+  --primary-light: #1976D2;
+  --accent: #00ACC1;
+  --accent2: #26C6DA;
+  --green: #00C853;
+  --green-d: #00953E;
+  --green-bg: #E8F5E9;
+  --red: #F44336;
+  --red-d: #C62828;
+  --red-bg: #FFEBEE;
+  --gold: #FFB300;
+  --gold-bg: #FFF8E1;
+  --blue-bg: #E3F2FD;
+  --bg: #F0F4F8;
+  --surface: #FFFFFF;
+  --surface2: #F7FAFF;
+  --border: #E0E8F0;
+  --text: #1A2340;
+  --text2: #546E8A;
+  --text3: #90A4AE;
+  --shadow: 0 2px 16px rgba(21,101,192,0.10);
+  --shadow-lg: 0 8px 32px rgba(21,101,192,0.18);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --sidebar-w: 280px;
+  --header-h: 64px;
+  --nav-h: 68px;
+}
+[data-theme="dark"] {
+  --primary: #2196F3;
+  --primary-dark: #1565C0;
+  --primary-light: #42A5F5;
+  --accent: #26C6DA;
+  --green: #00E676;
+  --green-d: #00C853;
+  --green-bg: #0A2E1A;
+  --red: #FF5252;
+  --red-d: #F44336;
+  --red-bg: #2D0A0A;
+  --gold: #FFD740;
+  --gold-bg: #2A1F00;
+  --blue-bg: #0A1A2E;
+  --bg: #0F1923;
+  --surface: #162030;
+  --surface2: #1A2840;
+  --border: #1E3050;
+  --text: #E8F4FF;
+  --text2: #7AADCC;
+  --text3: #3A5E7A;
+  --shadow: 0 2px 16px rgba(0,0,0,0.35);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { height: 100%; scroll-behavior: smooth; }
+body {
+  font-family: 'Hind Siliguri', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ═══ ONBOARDING SCREEN ═══ */
+#onboarding {
+  position: fixed; inset: 0; z-index: 9000;
+  background: linear-gradient(160deg, #0D47A1 0%, #1565C0 40%, #006064 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 32px 24px;
+  transition: opacity 0.4s, transform 0.4s;
+  max-width: 480px; margin: 0 auto;
+  overflow-y: auto;
+}
+#onboarding.hidden { opacity: 0; transform: scale(0.97); pointer-events: none; }
+.ob-logo {
+  width: 80px; height: 80px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 24px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; color: #fff;
+  border: 2px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  margin-bottom: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn {
+  from { opacity:0; transform: scale(0.5) rotate(-10deg); }
+  to { opacity:1; transform: scale(1) rotate(0deg); }
+}
+.ob-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 28px; font-weight: 900; color: #fff;
+  text-align: center; margin-bottom: 6px;
+  animation: fadeUp 0.6s 0.1s both;
+}
+.ob-sub {
+  font-size: 14px; color: rgba(255,255,255,0.75);
+  text-align: center; margin-bottom: 36px;
+  animation: fadeUp 0.6s 0.2s both;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+.ob-card {
+  width: 100%; max-width: 380px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 24px; padding: 28px 24px;
+  animation: fadeUp 0.6s 0.3s both;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+}
+.ob-field { margin-bottom: 18px; }
+.ob-field label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: rgba(255,255,255,0.85); margin-bottom: 8px; letter-spacing: 0.3px;
+}
+.ob-field label i { margin-right: 6px; color: var(--accent2); }
+.ob-field input, .ob-field select {
+  width: 100%; padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.12);
+  color: #fff; font-size: 15px;
+  font-family: 'Hind Siliguri', sans-serif;
+  outline: none; transition: all 0.25s;
+  -webkit-appearance: none; appearance: none;
+}
+.ob-field input::placeholder { color: rgba(255,255,255,0.45); }
+.ob-field input:focus, .ob-field select:focus {
+  border-color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.1);
+}
+.ob-field select option { background: #1565C0; color: #fff; }
+.ob-btn {
+  width: 100%; padding: 16px;
+  border: none; border-radius: 16px;
+  background: #fff; color: var(--primary-dark);
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 800;
+  cursor: pointer; transition: all 0.25s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+}
+.ob-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+.ob-btn:active { transform: scale(0.97); }
+
+/* ═══ APP WRAPPER ═══ */
+#app { display: none; min-height: 100vh; }
+#app.visible { display: flex; flex-direction: column; }
+
+/* ═══ SIDEBAR ═══ */
+.sidebar-overlay {
+  position: fixed; inset: 0; z-index: 800;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+  max-width: 480px; margin: 0 auto;
+}
+.sidebar-overlay.open { opacity: 1; pointer-events: all; }
+.sidebar {
+  position: fixed; top: 0; left: -100%; z-index: 900;
+  width: var(--sidebar-w); height: 100%;
+  background: var(--surface);
+  box-shadow: 4px 0 40px rgba(0,0,0,0.25);
+  transition: left 0.32s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column;
+  max-width: 280px;
+}
+.sidebar.open { left: 0; }
+.sidebar-head {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  padding: 48px 24px 28px;
+  position: relative; overflow: hidden;
+}
+.sidebar-head::before {
+  content: '';
+  position: absolute; top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+}
+.sidebar-avatar {
+  width: 56px; height: 56px; border-radius: 18px;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; color: #fff;
+  border: 2px solid rgba(255,255,255,0.3);
+  margin-bottom: 12px;
+}
+.sidebar-name {
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px; font-weight: 800; color: #fff;
+  margin-bottom: 3px;
+}
+.sidebar-info {
+  font-size: 12px; color: rgba(255,255,255,0.7);
+  display: flex; align-items: center; gap: 6px;
+}
+.sidebar-info span { display: flex; align-items: center; gap: 3px; }
+.sidebar-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.15);
+  border: none; border-radius: 50%;
+  color: #fff; font-size: 14px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.sidebar-close:hover { background: rgba(255,255,255,0.25); }
+.sidebar-nav { flex: 1; padding: 20px 12px; overflow-y: auto; }
+.nav-section { margin-bottom: 8px; }
+.nav-section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  color: var(--text3); padding: 4px 12px 8px;
+  text-transform: uppercase;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 14px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: all 0.2s;
+  color: var(--text2); font-size: 14px; font-weight: 600;
+  position: relative; margin-bottom: 2px;
+}
+.nav-item:hover { background: var(--blue-bg); color: var(--primary); }
+.nav-item.active { background: var(--blue-bg); color: var(--primary); }
+.nav-item.active::before {
+  content: '';
+  position: absolute; left: 0; top: 25%; bottom: 25%;
+  width: 3px; border-radius: 2px;
+  background: var(--primary);
+}
+.nav-icon {
+  width: 38px; height: 38px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+  transition: all 0.2s;
+}
+.nav-item.income .nav-icon { background: var(--green-bg); color: var(--green-d); }
+.nav-item.expense .nav-icon { background: var(--red-bg); color: var(--red-d); }
+.nav-item.remit .nav-icon { background: var(--blue-bg); color: var(--primary); }
+.nav-item.report .nav-icon { background: var(--gold-bg); color: var(--gold); }
+.nav-item.print .nav-icon { background: #F3E5F5; color: #7B1FA2; }
+.nav-item.settings .nav-icon { background: var(--surface2); color: var(--text2); }
+.nav-divider { height: 1px; background: var(--border); margin: 10px 12px; }
+.sidebar-footer {
+  padding: 16px; border-top: 1px solid var(--border);
+}
+.dark-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  cursor: pointer; transition: background 0.2s;
+}
+.dark-row:hover { background: var(--surface2); }
+.dark-row span { font-size: 14px; font-weight: 600; color: var(--text2); }
+.toggle-sw {
+  width: 46px; height: 26px; border-radius: 13px;
+  background: var(--border); position: relative;
+  transition: background 0.3s; cursor: pointer; border: none;
+}
+.toggle-sw.on { background: var(--primary); }
+.toggle-sw::after {
+  content: '';
+  position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; transition: left 0.3s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.toggle-sw.on::after { left: 23px; }
+
+/* ═══ HEADER ═══ */
+.app-header {
+  height: var(--header-h);
+  background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+  display: flex; align-items: center;
+  padding: 0 16px; gap: 12px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 20px rgba(21,101,192,0.3);
+}
+.burger-btn {
+  width: 40px; height: 40px; border-radius: 12px;
+  border: none; background: rgba(255,255,255,0.15);
+  color: #fff; font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.burger-btn:hover { background: rgba(255,255,255,0.25); }
+.header-title {
+  flex: 1; font-family: 'Nunito', sans-serif;
+  font-size: 18px; font-weight: 800; color: #fff;
+}
+.header-greeting {
+  font-size: 11px; color: rgba(255,255,255,0.7);
+  font-weight: 400; display: block;
+}
+.header-right { display: flex; gap: 8px; }
+.hdr-btn {
+  width: 38px; height: 38px; border-radius: 11px;
+  border: none; background: rgba(255,255,255,0.15);
+  color: #fff; font-size: 15px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.hdr-btn:hover { background: rgba(255,255,255,0.25); }
+
+/* ═══ PAGES ═══ */
+.page { display: none; padding: 20px 16px 90px; animation: pageIn 0.3s ease; }
+.page.active { display: block; }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ DASHBOARD ═══ */
+.balance-hero {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--accent) 100%);
+  border-radius: 24px; padding: 28px 24px;
+  margin-bottom: 20px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 8px 32px rgba(21,101,192,0.35);
+}
+.balance-hero::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.balance-hero::after {
+  content: '';
+  position: absolute; bottom: -30px; left: -30px;
+  width: 110px; height: 110px; border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.hero-label {
+  font-size: 13px; color: rgba(255,255,255,0.75);
+  font-weight: 500; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.hero-amount {
+  font-family: 'Nunito', sans-serif;
+  font-size: 38px; font-weight: 900; color: #fff;
+  line-height: 1; margin-bottom: 6px;
+  letter-spacing: -1px;
+}
+.hero-currency {
+  font-size: 20px; font-weight: 600; opacity: 0.75;
+}
+.hero-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+.hero-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px; position: relative; z-index: 1;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px; padding: 11px 10px;
+  text-align: center; backdrop-filter: blur(5px);
+}
+.hero-stat .hs-val {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px; font-weight: 800; color: #fff; display: block;
+}
+.hero-stat .hs-lbl {
+  font-size: 10px; color: rgba(255,255,255,0.65); margin-top: 2px; display: block;
+}
+.quick-actions {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-bottom: 22px;
+}
+.qa-btn {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 14px 6px;
+  background: var(--surface); border-radius: var(--radius-sm);
+  cursor: pointer; transition: all 0.2s;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.qa-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.qa-btn:active { transform: scale(0.95); }
+.qa-icon {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.qa-btn.income .qa-icon { background: var(--green-bg); color: var(--green-d); }
+.qa-btn.expense .qa-icon { background: var(--red-bg); color: var(--red-d); }
+.qa-btn.remit .qa-icon { background: var(--blue-bg); color: var(--primary); }
+.qa-btn.report .qa-icon { background: var(--gold-bg); color: var(--gold); }
+.qa-btn span { font-size: 11px; font-weight: 600; color: var(--text2); text-align: center; line-height: 1.3; }
+
+.section-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 800; color: var(--text);
+  margin-bottom: 14px; display: flex; align-items: center;
+  justify-content: space-between;
+}
+.section-title .see-all {
+  font-size: 13px; font-weight: 600; color: var(--primary); cursor: pointer;
+}
+
+/* ═══ CARDS GRID ═══ */
+.stat-cards {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.sc-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; margin-bottom: 10px;
+}
+.sc-income .sc-icon { background: var(--green-bg); color: var(--green-d); }
+.sc-expense .sc-icon { background: var(--red-bg); color: var(--red-d); }
+.sc-save .sc-icon { background: var(--gold-bg); color: var(--gold); }
+.sc-remit .sc-icon { background: var(--blue-bg); color: var(--primary); }
+.sc-lbl { font-size: 12px; color: var(--text3); font-weight: 500; margin-bottom: 4px; }
+.sc-val {
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px; font-weight: 800; color: var(--text);
+}
+.sc-income .sc-val { color: var(--green-d); }
+.sc-expense .sc-val { color: var(--red-d); }
+
+/* ═══ TRANSACTION ITEMS ═══ */
+.txn-list { display: flex; flex-direction: column; gap: 8px; }
+.txn-item {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 14px 14px;
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+  animation: itemIn 0.3s ease;
+  transition: all 0.2s; cursor: default;
+}
+@keyframes itemIn {
+  from { opacity:0; transform: translateX(-10px); }
+  to { opacity:1; transform: translateX(0); }
+}
+.txn-item:hover { box-shadow: var(--shadow); transform: translateX(2px); }
+.txn-ico {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.txn-ico.income { background: var(--green-bg); color: var(--green-d); }
+.txn-ico.expense { background: var(--red-bg); color: var(--red-d); }
+.txn-ico.remittance { background: var(--blue-bg); color: var(--primary); }
+.txn-body { flex: 1; min-width: 0; }
+.txn-name {
+  font-size: 14px; font-weight: 600; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.txn-date { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.txn-right { text-align: right; flex-shrink: 0; }
+.txn-amt {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px; font-weight: 800; display: block;
+}
+.txn-amt.income { color: var(--green-d); }
+.txn-amt.expense { color: var(--red-d); }
+.txn-amt.remittance { color: var(--primary); }
+.txn-badge {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 6px;
+  display: inline-block; margin-top: 3px;
+}
+.txn-badge.income { background: var(--green-bg); color: var(--green-d); }
+.txn-badge.expense { background: var(--red-bg); color: var(--red-d); }
+.txn-badge.remittance { background: var(--blue-bg); color: var(--primary); }
+.txn-actions { display: flex; gap: 5px; flex-shrink: 0; margin-left: 4px; }
+.del-btn, .edit-btn {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; transition: all 0.2s;
+  flex-shrink: 0;
+}
+.del-btn { background: var(--red-bg); color: var(--red-d); }
+.del-btn:hover { background: var(--red); color: #fff; transform: scale(1.1); }
+.edit-btn { background: var(--blue-bg); color: var(--primary); }
+.edit-btn:hover { background: var(--primary); color: #fff; transform: scale(1.1); }
+
+.empty-state {
+  text-align: center; padding: 48px 20px;
+  color: var(--text3);
+}
+.empty-state .ei {
+  font-size: 52px; margin-bottom: 12px; display: block; opacity: 0.35;
+}
+.empty-state p { font-size: 14px; }
+
+/* ═══ FORM PAGES ═══ */
+.form-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px 18px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.form-head {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 22px;
+}
+.form-head-icon {
+  width: 48px; height: 48px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.income-page .form-head-icon { background: var(--green-bg); color: var(--green-d); }
+.expense-page .form-head-icon { background: var(--red-bg); color: var(--red-d); }
+.remit-page .form-head-icon { background: var(--blue-bg); color: var(--primary); }
+.profile-page .form-head-icon { background: var(--blue-bg); color: var(--primary); }
+.form-head-text h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px; font-weight: 800; color: var(--text);
+}
+.form-head-text p { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: var(--text2); margin-bottom: 8px;
+}
+.form-group label i { margin-right: 5px; font-size: 12px; }
+.form-group input, .form-group select {
+  width: 100%; padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface2);
+  font-family: 'Hind Siliguri', sans-serif;
+  font-size: 15px; color: var(--text);
+  transition: all 0.25s; outline: none;
+  -webkit-appearance: none; appearance: none;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(21,101,192,0.12);
+  background: var(--surface);
+}
+.form-group input::placeholder { color: var(--text3); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sel-wrap { position: relative; }
+.sel-wrap::after {
+  content: '\f078';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute; right: 16px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3); font-size: 11px;
+  pointer-events: none;
+}
+.sel-wrap select { padding-right: 40px; }
+.submit-btn {
+  width: 100%; padding: 16px;
+  border: none; border-radius: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 800;
+  cursor: pointer; transition: all 0.25s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  letter-spacing: 0.3px; margin-top: 6px;
+}
+.submit-btn:hover { transform: translateY(-2px); }
+.submit-btn:active { transform: scale(0.97); }
+.income-btn {
+  background: linear-gradient(135deg, var(--green), var(--green-d));
+  color: #fff; box-shadow: 0 4px 20px rgba(0,200,83,0.35);
+}
+.expense-btn {
+  background: linear-gradient(135deg, var(--red), var(--red-d));
+  color: #fff; box-shadow: 0 4px 20px rgba(244,67,54,0.35);
+}
+.remit-btn {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+  color: #fff; box-shadow: 0 4px 20px rgba(21,101,192,0.35);
+}
+.profile-btn {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+  color: #fff; box-shadow: 0 4px 20px rgba(21,101,192,0.35);
+}
+.income-btn:hover { box-shadow: 0 8px 28px rgba(0,200,83,0.5); }
+.expense-btn:hover { box-shadow: 0 8px 28px rgba(244,67,54,0.5); }
+.remit-btn:hover { box-shadow: 0 8px 28px rgba(21,101,192,0.5); }
+.profile-btn:hover { box-shadow: 0 8px 28px rgba(21,101,192,0.5); }
+
+/* ═══ REPORT PAGE ═══ */
+.report-hero {
+  background: linear-gradient(135deg, var(--gold), #FF8F00);
+  border-radius: var(--radius); padding: 24px;
+  margin-bottom: 20px; color: #fff;
+  box-shadow: 0 6px 24px rgba(255,179,0,0.35);
+}
+.report-hero h3 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px; font-weight: 800; margin-bottom: 4px;
+}
+.report-hero p { font-size: 13px; opacity: 0.8; }
+.report-filter-card {
+  background: var(--surface); border-radius: var(--radius-sm);
+  padding: 16px; border: 1.5px solid var(--border);
+  box-shadow: var(--shadow); margin-bottom: 16px;
+}
+.report-filter-card .rfc-title {
+  font-size: 13px; font-weight: 700; color: var(--text2);
+  margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+}
+.rfc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.rfc-apply-btn {
+  width: 100%; padding: 11px;
+  border: none; border-radius: 10px;
+  background: var(--primary); color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.rfc-apply-btn:hover { background: var(--primary-dark); }
+.rfc-reset-btn {
+  width: 100%; padding: 10px;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  background: transparent; color: var(--text2);
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; margin-top: 6px;
+}
+.rfc-reset-btn:hover { border-color: var(--primary); color: var(--primary); }
+.rpt-period-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  background: rgba(255,255,255,0.2); font-size: 11px;
+  color: #fff; margin-top: 6px; font-weight: 600;
+}
+.report-grid {
+  display: grid; grid-template-columns: 1fr;
+  gap: 12px; margin-bottom: 20px;
+}
+.report-row {
+  background: var(--surface); border-radius: var(--radius-sm);
+  padding: 16px; border: 1.5px solid var(--border);
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: var(--shadow);
+}
+.rr-icon {
+  width: 46px; height: 46px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.rr-income .rr-icon { background: var(--green-bg); color: var(--green-d); }
+.rr-expense .rr-icon { background: var(--red-bg); color: var(--red-d); }
+.rr-remit .rr-icon { background: var(--blue-bg); color: var(--primary); }
+.rr-save .rr-icon { background: var(--gold-bg); color: var(--gold); }
+.rr-body { flex: 1; }
+.rr-label { font-size: 13px; color: var(--text2); font-weight: 500; }
+.rr-val {
+  font-family: 'Nunito', sans-serif;
+  font-size: 20px; font-weight: 900; color: var(--text);
+  margin-top: 2px;
+}
+.rr-income .rr-val { color: var(--green-d); }
+.rr-expense .rr-val { color: var(--red-d); }
+.rr-save .rr-val { color: var(--gold); }
+.rr-cnt {
+  font-size: 11px; color: var(--text3);
+  background: var(--surface2); padding: 3px 10px;
+  border-radius: 20px; font-weight: 600;
+  border: 1px solid var(--border);
+}
+.clear-all-btn {
+  width: 100%; padding: 14px;
+  border: 2px solid var(--red-bg); border-radius: 14px;
+  background: transparent; color: var(--red-d);
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all 0.25s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.clear-all-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* ═══ BOTTOM NAV ═══ */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--surface);
+  border-top: 1.5px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 8px 8px;
+  z-index: 200; max-width: 480px; margin: 0 auto;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.08);
+}
+.nav-tab {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 4px;
+  padding: 10px 4px;
+  cursor: pointer; border: none; background: none;
+  color: var(--text3); transition: all 0.2s;
+  border-radius: var(--radius-xs);
+}
+.nav-tab.active { color: var(--primary); }
+.nav-tab i { font-size: 18px; }
+.nav-tab span { font-size: 11px; font-weight: 600; }
+.nav-fab {
+  width: 56px; height: 56px; border-radius: 18px;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+  border: none; color: #fff; font-size: 22px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(21,101,192,0.4);
+  transition: all 0.25s; flex-shrink: 0; margin: 0 4px;
+  position: relative; bottom: 14px;
+}
+.nav-fab:hover { transform: scale(1.1) rotate(90deg); box-shadow: 0 8px 28px rgba(21,101,192,0.5); }
+.nav-fab:active { transform: scale(0.95); }
+
+/* ═══ FILTER PILLS ═══ */
+.filter-row {
+  display: flex; gap: 8px; margin-bottom: 14px;
+  overflow-x: auto; padding-bottom: 4px;
+}
+.filter-row::-webkit-scrollbar { display: none; }
+.fpill {
+  padding: 7px 16px; border-radius: 20px;
+  font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+  border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text2);
+  white-space: nowrap; flex-shrink: 0;
+}
+.fpill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.fpill:hover:not(.active) { border-color: var(--primary); color: var(--primary); }
+
+/* ═══ TOAST ═══ */
+#toastBox {
+  position: fixed; bottom: 90px; left: 50%;
+  transform: translateX(-50%); z-index: 9999;
+  display: flex; flex-direction: column; gap: 8px;
+  align-items: center; pointer-events: none; width: 90%;
+  max-width: 400px;
+}
+.toast {
+  background: #1A2340; color: #fff;
+  padding: 13px 20px; border-radius: 50px;
+  font-size: 13px; font-weight: 600;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+  display: flex; align-items: center; gap: 8px;
+  animation: tIn 0.3s, tOut 0.3s 2.4s forwards;
+  white-space: nowrap; max-width: 100%;
+}
+.toast.success { border-left: 4px solid var(--green); }
+.toast.error { border-left: 4px solid var(--red); }
+.toast.info { border-left: 4px solid var(--accent); }
+@keyframes tIn { from { opacity:0; transform: translateY(10px) scale(0.95); } to { opacity:1; transform: translateY(0) scale(1); } }
+@keyframes tOut { to { opacity:0; transform: translateY(6px) scale(0.95); } }
+
+/* ═══ MODAL ═══ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s; max-width: 480px; margin: 0 auto;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  width: 100%; max-width: 420px;
+  box-shadow: var(--shadow-lg);
+  border: 1.5px solid var(--border);
+  transform: scale(0.95) translateY(20px);
+  transition: transform 0.3s;
+  max-height: 90vh; overflow-y: auto;
+}
+.modal-overlay.open .modal-card { transform: scale(1) translateY(0); }
+.modal-head {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 22px;
+}
+.modal-head-icon {
+  width: 46px; height: 46px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.modal-head-icon.income { background: var(--green-bg); color: var(--green-d); }
+.modal-head-icon.expense { background: var(--red-bg); color: var(--red-d); }
+.modal-head-icon.remittance { background: var(--blue-bg); color: var(--primary); }
+.modal-head-text h3 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px; font-weight: 800; color: var(--text);
+}
+.modal-head-text p { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.modal-close {
+  margin-left: auto; width: 32px; height: 32px;
+  border-radius: 10px; border: none;
+  background: var(--surface2); color: var(--text2);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; transition: all 0.2s;
+}
+.modal-close:hover { background: var(--red-bg); color: var(--red-d); }
+.modal-btns { display: flex; gap: 10px; margin-top: 6px; }
+.modal-cancel {
+  flex: 1; padding: 14px;
+  border: 1.5px solid var(--border); border-radius: 12px;
+  background: transparent; color: var(--text2);
+  font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+}
+.modal-cancel:hover { border-color: var(--text2); }
+.modal-save {
+  flex: 2; padding: 14px;
+  border: none; border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+  color: #fff;
+  font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.modal-save:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(21,101,192,0.3); }
+
+/* ═══ PRINT REPORT PAGE ═══ */
+.print-page-inner {}
+.print-hero {
+  background: linear-gradient(135deg, #7B1FA2, #4A148C);
+  border-radius: var(--radius); padding: 24px;
+  margin-bottom: 20px; color: #fff;
+  box-shadow: 0 6px 24px rgba(123,31,162,0.35);
+}
+.print-hero h3 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px; font-weight: 800; margin-bottom: 4px;
+}
+.print-hero p { font-size: 13px; opacity: 0.8; }
+.print-filter-card {
+  background: var(--surface); border-radius: var(--radius-sm);
+  padding: 18px; border: 1.5px solid var(--border);
+  box-shadow: var(--shadow); margin-bottom: 16px;
+}
+.print-filter-card .pfc-title {
+  font-size: 13px; font-weight: 700; color: var(--text2);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 6px;
+}
+.pfc-check-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 14px;
+}
+.pfc-check {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border-radius: 10px;
+  border: 1.5px solid var(--border); cursor: pointer;
+  transition: all 0.2s; background: var(--surface2);
+}
+.pfc-check input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+.pfc-check label { font-size: 13px; font-weight: 600; color: var(--text2); cursor: pointer; }
+.pfc-check:has(input:checked) { border-color: var(--primary); background: var(--blue-bg); }
+.pfc-check:has(input:checked) label { color: var(--primary); }
+.print-gen-btn {
+  width: 100%; padding: 15px;
+  border: none; border-radius: 12px;
+  background: linear-gradient(135deg, #9C27B0, #7B1FA2);
+  color: #fff;
+  font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800;
+  cursor: pointer; transition: all 0.25s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 4px 20px rgba(123,31,162,0.35);
+}
+.print-gen-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(123,31,162,0.5); }
+.print-gen-btn:active { transform: scale(0.97); }
+
+/* ═══ APP FOOTER ═══ */
+.app-footer-text {
+  text-align: center;
+  font-size: 11px; color: var(--text3);
+  padding: 8px 16px 0;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ═══ PRINT STYLES ═══ */
+@media print {
+  body * { visibility: hidden !important; }
+  #print-area, #print-area * { visibility: visible !important; }
+  #print-area {
+    position: fixed; top: 0; left: 0;
+    width: 210mm; background: white !important;
+    color: black !important;
+    font-family: 'Hind Siliguri', Arial, sans-serif;
+    padding: 0; margin: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ ONBOARDING ══════════════════════════════ -->
+<div id="onboarding">
+  <div class="ob-logo">🌍</div>
+  <div class="ob-title">প্রবাসীর হিসাব</div>
+  <div class="ob-sub">আপনার আয় ও খরচ সহজে ট্র্যাক করুন</div>
+  <div class="ob-card">
+    <div style="font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:#fff;margin-bottom:20px;display:flex;align-items:center;gap:8px;">
+      <span style="font-size:20px;">👋</span> আপনার তথ্য দিন
+    </div>
+    <div class="ob-field">
+      <label><i class="fas fa-user"></i> আপনার নাম</label>
+      <input type="text" id="ob-name" placeholder="নাম লিখুন...">
+    </div>
+    <div class="ob-field">
+      <label><i class="fas fa-map-marker-alt"></i> আপনি এখন কোন দেশে আছেন?</label>
+      <select id="ob-country">
+        <option value="">-- দেশ বেছে নিন --</option>
+        <option value="Qatar">🇶🇦 Qatar</option>
+        <option value="Saudi Arabia">🇸🇦 Saudi Arabia</option>
+        <option value="UAE">🇦🇪 UAE</option>
+        <option value="Kuwait">🇰🇼 Kuwait</option>
+        <option value="Bahrain">🇧🇭 Bahrain</option>
+        <option value="Oman">🇴🇲 Oman</option>
+        <option value="Malaysia">🇲🇾 Malaysia</option>
+        <option value="Singapore">🇸🇬 Singapore</option>
+        <option value="UK">🇬🇧 UK</option>
+        <option value="USA">🇺🇸 USA</option>
+        <option value="Canada">🇨🇦 Canada</option>
+        <option value="Australia">🇦🇺 Australia</option>
+        <option value="Italy">🇮🇹 Italy</option>
+        <option value="Other">🌐 অন্যান্য</option>
+      </select>
+    </div>
+    <div class="ob-field">
+      <label><i class="fas fa-coins"></i> মুদ্রা (Currency)</label>
+      <select id="ob-currency">
+        <option value="BDT">🇧🇩 BDT — বাংলাদেশি টাকা</option>
+        <option value="QAR">🇶🇦 QAR — কাতারি রিয়াল</option>
+        <option value="SAR">🇸🇦 SAR — সৌদি রিয়াল</option>
+        <option value="AED">🇦🇪 AED — দিরহাম</option>
+        <option value="KWD">🇰🇼 KWD — কুয়েতি দিনার</option>
+        <option value="MYR">🇲🇾 MYR — রিঙ্গিত</option>
+        <option value="SGD">🇸🇬 SGD — সিঙ্গাপুর ডলার</option>
+        <option value="GBP">🇬🇧 GBP — পাউন্ড</option>
+        <option value="USD">🇺🇸 USD — ডলার</option>
+      </select>
+    </div>
+    <button class="ob-btn" onclick="startApp()">
+      <i class="fas fa-rocket"></i> শুরু করুন
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ APP ══════════════════════════════ -->
+<div id="app">
+
+  <!-- SIDEBAR OVERLAY -->
+  <div class="sidebar-overlay" id="sbOverlay" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <button class="sidebar-close" onclick="closeSidebar()"><i class="fas fa-times"></i></button>
+      <div class="sidebar-avatar"><i class="fas fa-user"></i></div>
+      <div class="sidebar-name" id="sb-name">ব্যবহারকারী</div>
+      <div class="sidebar-info">
+        <span><i class="fas fa-map-marker-alt"></i> <span id="sb-country">—</span></span>
+        <span>•</span>
+        <span><i class="fas fa-coins"></i> <span id="sb-currency">BDT</span></span>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">মেনু</div>
+        <div class="nav-item active" onclick="navGo('dashboard',this)">
+          <div class="nav-icon" style="background:var(--blue-bg);color:var(--primary)"><i class="fas fa-home"></i></div>
+          <span>ড্যাশবোর্ড</span>
+        </div>
+        <div class="nav-item income" onclick="navGo('income',this)">
+          <div class="nav-icon"><i class="fas fa-plus-circle"></i></div>
+          <span>নতুন আয় যোগ করুন</span>
+        </div>
+        <div class="nav-item expense" onclick="navGo('expense',this)">
+          <div class="nav-icon"><i class="fas fa-minus-circle"></i></div>
+          <span>নতুন খরচ যোগ করুন</span>
+        </div>
+        <div class="nav-item remit" onclick="navGo('remit',this)">
+          <div class="nav-icon"><i class="fas fa-paper-plane"></i></div>
+          <span>দেশে টাকা পাঠান</span>
+        </div>
+        <div class="nav-item report" onclick="navGo('report',this)">
+          <div class="nav-icon"><i class="fas fa-chart-bar"></i></div>
+          <span>রিপোর্ট দেখুন</span>
+        </div>
+        <div class="nav-item print" onclick="navGo('printreport',this)">
+          <div class="nav-icon"><i class="fas fa-print"></i></div>
+          <span>রিপোর্ট প্রিন্ট করুন</span>
+        </div>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-section">
+        <div class="nav-section-label">লেনদেন</div>
+        <div class="nav-item" onclick="navGo('transactions',this)">
+          <div class="nav-icon" style="background:var(--surface2);color:var(--text2)"><i class="fas fa-list"></i></div>
+          <span>সব লেনদেন</span>
+        </div>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-section">
+        <div class="nav-section-label">সেটিংস</div>
+        <div class="nav-item" onclick="navGo('profile',this)">
+          <div class="nav-icon" style="background:var(--blue-bg);color:var(--primary)"><i class="fas fa-user-edit"></i></div>
+          <span>প্রোফাইল সম্পাদনা</span>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="dark-row" onclick="toggleDark()">
+        <span><i class="fas fa-moon" style="margin-right:8px;color:var(--primary)"></i> ডার্ক মোড</span>
+        <button class="toggle-sw" id="darkToggle"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <button class="burger-btn" onclick="openSidebar()"><i class="fas fa-bars"></i></button>
+    <div class="header-title">
+      <span class="header-greeting" id="hdr-greeting">স্বাগতম!</span>
+      প্রবাসীর হিসাব
+    </div>
+    <div class="header-right">
+      <button class="hdr-btn" onclick="navGo('report')" title="রিপোর্ট"><i class="fas fa-chart-pie"></i></button>
+    </div>
+  </header>
+
+  <!-- ── DASHBOARD ── -->
+  <div class="page active" id="page-dashboard">
+    <div class="balance-hero">
+      <div class="hero-label"><i class="fas fa-wallet"></i> মোট সঞ্চয়</div>
+      <div class="hero-amount" id="dash-savings"><span class="hero-currency" id="dash-curr">৳</span>0</div>
+      <div class="hero-sub" id="dash-sub">আয় − খরচ − রেমিট্যান্স</div>
+      <div class="hero-row">
+        <div class="hero-stat">
+          <span class="hs-val" id="dash-inc">0</span>
+          <span class="hs-lbl">💰 আয়</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hs-val" id="dash-exp">0</span>
+          <span class="hs-lbl">💸 খরচ</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hs-val" id="dash-rem">0</span>
+          <span class="hs-lbl">🌍 রেমিট্যান্স</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">দ্রুত যোগ করুন</div>
+    <div class="quick-actions">
+      <div class="qa-btn income" onclick="navGo('income')">
+        <div class="qa-icon"><i class="fas fa-plus"></i></div>
+        <span>আয়</span>
+      </div>
+      <div class="qa-btn expense" onclick="navGo('expense')">
+        <div class="qa-icon"><i class="fas fa-minus"></i></div>
+        <span>খরচ</span>
+      </div>
+      <div class="qa-btn remit" onclick="navGo('remit')">
+        <div class="qa-icon"><i class="fas fa-paper-plane"></i></div>
+        <span>পাঠান</span>
+      </div>
+      <div class="qa-btn report" onclick="navGo('report')">
+        <div class="qa-icon"><i class="fas fa-chart-bar"></i></div>
+        <span>রিপোর্ট</span>
+      </div>
+    </div>
+
+    <div class="section-title">
+      সাম্প্রতিক লেনদেন
+      <span class="see-all" onclick="navGo('transactions')">সব দেখুন →</span>
+    </div>
+    <div class="txn-list" id="dash-txn-list"></div>
+
+    <div class="app-footer-text" style="margin-top:16px;">
+      &copy; <span id="yr"></span> প্রবাসীর হিসাব | Developed by: SidMan Solution
+    </div>
+  </div>
+
+  <!-- ── INCOME ── -->
+  <div class="page income-page" id="page-income">
+    <div class="form-card">
+      <div class="form-head">
+        <div class="form-head-icon"><i class="fas fa-arrow-down"></i></div>
+        <div class="form-head-text">
+          <h2>নতুন আয় যোগ করুন</h2>
+          <p>আপনার আয়ের তথ্য লিখুন</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label><i class="fas fa-coins" style="color:var(--green-d)"></i> পরিমাণ</label>
+          <input type="number" id="inc-amount" placeholder="০.০০" min="0" inputmode="decimal">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-calendar" style="color:var(--green-d)"></i> তারিখ</label>
+          <input type="date" id="inc-date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-tag" style="color:var(--green-d)"></i> আয়ের উৎস</label>
+        <input type="text" id="inc-source" placeholder="যেমন: বেতন, ওভারটাইম, বোনাস...">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-sticky-note" style="color:var(--green-d)"></i> নোট (ঐচ্ছিক)</label>
+        <input type="text" id="inc-note" placeholder="অতিরিক্ত তথ্য...">
+      </div>
+      <button class="submit-btn income-btn" onclick="addIncome()">
+        <i class="fas fa-check-circle"></i> আয় সংরক্ষণ করুন
+      </button>
+    </div>
+    <div class="app-footer-text">&copy; <span class="yr2"></span> প্রবাসীর হিসাব | Developed by: SidMan Solution</div>
+  </div>
+
+  <!-- ── EXPENSE ── -->
+  <div class="page expense-page" id="page-expense">
+    <div class="form-card">
+      <div class="form-head">
+        <div class="form-head-icon"><i class="fas fa-arrow-up"></i></div>
+        <div class="form-head-text">
+          <h2>নতুন খরচ যোগ করুন</h2>
+          <p>আপনার খরচের তথ্য লিখুন</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label><i class="fas fa-coins" style="color:var(--red-d)"></i> পরিমাণ</label>
+          <input type="number" id="exp-amount" placeholder="০.০০" min="0" inputmode="decimal">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-calendar" style="color:var(--red-d)"></i> তারিখ</label>
+          <input type="date" id="exp-date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-list" style="color:var(--red-d)"></i> খরচের ধরন</label>
+        <div class="sel-wrap">
+          <select id="exp-cat">
+            <option value="">-- ধরন বেছে নিন --</option>
+            <option value="🍽️ খাবার">🍽️ খাবার (Food)</option>
+            <option value="🏠 ভাড়া">🏠 ভাড়া (Rent)</option>
+            <option value="🚗 যানবাহন">🚗 যানবাহন (Transport)</option>
+            <option value="💊 চিকিৎসা">💊 চিকিৎসা (Medical)</option>
+            <option value="💡 ইউটিলিটি">💡 ইউটিলিটি (Utilities)</option>
+            <option value="📱 মোবাইল">📱 মোবাইল / ইন্টারনেট</option>
+            <option value="👕 পোশাক">👕 পোশাক (Clothing)</option>
+            <option value="📦 অন্যান্য">📦 অন্যান্য (Others)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-sticky-note" style="color:var(--red-d)"></i> নোট (ঐচ্ছিক)</label>
+        <input type="text" id="exp-note" placeholder="অতিরিক্ত তথ্য...">
+      </div>
+      <button class="submit-btn expense-btn" onclick="addExpense()">
+        <i class="fas fa-check-circle"></i> খরচ সংরক্ষণ করুন
+      </button>
+    </div>
+    <div class="app-footer-text">&copy; <span class="yr2"></span> প্রবাসীর হিসাব | Developed by: SidMan Solution</div>
+  </div>
+
+  <!-- ── REMITTANCE ── -->
+  <div class="page remit-page" id="page-remit">
+    <div class="form-card">
+      <div class="form-head">
+        <div class="form-head-icon"><i class="fas fa-paper-plane"></i></div>
+        <div class="form-head-text">
+          <h2>দেশে টাকা পাঠান</h2>
+          <p>রেমিট্যান্সের তথ্য লিখুন</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label><i class="fas fa-coins" style="color:var(--primary)"></i> পরিমাণ</label>
+          <input type="number" id="rem-amount" placeholder="০.০০" min="0" inputmode="decimal">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-calendar" style="color:var(--primary)"></i> তারিখ</label>
+          <input type="date" id="rem-date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label><i class="fas fa-user" style="color:var(--primary)"></i> প্রাপকের নাম</label>
+          <input type="text" id="rem-receiver" placeholder="নাম লিখুন">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-university" style="color:var(--primary)"></i> মাধ্যম</label>
+          <div class="sel-wrap">
+            <select id="rem-method">
+              <option value="Bank">🏦 ব্যাংক</option>
+              <option value="bKash">📱 bKash</option>
+              <option value="Nagad">📱 Nagad</option>
+              <option value="Rocket">📱 Rocket</option>
+              <option value="Western Union">💱 Western Union</option>
+              <option value="Other">📦 অন্যান্য</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-sticky-note" style="color:var(--primary)"></i> নোট (ঐচ্ছিক)</label>
+        <input type="text" id="rem-note" placeholder="অতিরিক্ত তথ্য...">
+      </div>
+      <button class="submit-btn remit-btn" onclick="addRemittance()">
+        <i class="fas fa-paper-plane"></i> রেমিট্যান্স সংরক্ষণ করুন
+      </button>
+    </div>
+    <div class="app-footer-text">&copy; <span class="yr2"></span> প্রবাসীর হিসাব | Developed by: SidMan Solution</div>
+  </div>
+
+  <!-- ── TRANSACTIONS ── -->
+  <div class="page" id="page-transactions">
+    <div class="section-title" style="margin-bottom:14px">সব লেনদেন</div>
+    <div class="filter-row">
+      <div class="fpill active" onclick="setFilter('all',this)">সব</div>
+      <div class="fpill" onclick="setFilter('income',this)">💰 আয়</div>
+      <div class="fpill" onclick="setFilter('expense',this)">💸 খরচ</div>
+      <div class="fpill" onclick="setFilter('remittance',this)">🌍 রেমিট্যান্স</div>
+    </div>
+    <div class="txn-list" id="all-txn-list"></div>
+    <div class="app-footer-text" style="margin-top:20px">&copy; <span class="yr2"></span> প্রবাসীর হিসাব | Developed by: SidMan Solution</div>
+  </div>
+
+  <!-- ── REPORT ── -->
+  <div class="page" id="page-report">
+    <div class="report-hero">
+      <h3>📊 আর্থিক রিপোর্ট</h3>
+      <p>আপনার সামগ্রিক আর্থিক অবস্থা</p>
+      <div class="rpt-period-badge" id="rpt-period-badge">সব সময়</div>
+    </div>
+
+    <!-- Date Filter -->
+    <div class="report-filter-card">
+      <div class="rfc-title"><i class="fas fa-filter" style="color:var(--primary)"></i> তারিখ ফিল্টার করুন</div>
+      <div class="rfc-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block"><i class="fas fa-calendar-alt"></i> শুরুর তারিখ</label>
+          <input type="date" id="rpt-from" style="padding:10px 12px;font-size:13px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);width:100%;outline:none;">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block"><i class="fas fa-calendar-alt"></i> শেষ তারিখ</label>
+          <input type="date" id="rpt-to" style="padding:10px 12px;font-size:13px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);width:100%;outline:none;">
+        </div>
+      </div>
+      <button class="rfc-apply-btn" onclick="applyReportFilter()">
+        <i class="fas fa-search"></i> ফিল্টার প্রয়োগ করুন
+      </button>
+      <button class="rfc-reset-btn" onclick="resetReportFilter()">
+        <i class="fas fa-redo"></i> সব রিসেট করুন
+      </button>
+    </div>
+
+    <div class="report-grid">
+      <div class="report-row rr-income">
+        <div class="rr-icon"><i class="fas fa-arrow-down"></i></div>
+        <div class="rr-body">
+          <div class="rr-label">মোট আয়</div>
+          <div class="rr-val" id="rpt-income">0</div>
+        </div>
+        <div class="rr-cnt" id="rpt-inc-cnt">0 টি</div>
+      </div>
+      <div class="report-row rr-expense">
+        <div class="rr-icon"><i class="fas fa-arrow-up"></i></div>
+        <div class="rr-body">
+          <div class="rr-label">মোট খরচ</div>
+          <div class="rr-val" id="rpt-expense">0</div>
+        </div>
+        <div class="rr-cnt" id="rpt-exp-cnt">0 টি</div>
+      </div>
+      <div class="report-row rr-remit">
+        <div class="rr-icon"><i class="fas fa-paper-plane"></i></div>
+        <div class="rr-body">
+          <div class="rr-label">মোট রেমিট্যান্স</div>
+          <div class="rr-val" id="rpt-remit">0</div>
+        </div>
+        <div class="rr-cnt" id="rpt-rem-cnt">0 টি</div>
+      </div>
+      <div class="report-row rr-save">
+        <div class="rr-icon"><i class="fas fa-piggy-bank"></i></div>
+        <div class="rr-body">
+          <div class="rr-label">নেট সঞ্চয়</div>
+          <div class="rr-val" id="rpt-save">0</div>
+        </div>
+        <div class="rr-cnt" id="rpt-txn-cnt">0 টি মোট</div>
+      </div>
+    </div>
+    <button class="clear-all-btn" onclick="clearAll()">
+      <i class="fas fa-trash-alt"></i> সব লেনদেন মুছুন
+    </button>
+    <div class="app-footer-text" style="margin-top:20px">&copy; <span class="yr2"></span> প্রবাসীর হিসাব | Developed by: SidMan Solution</div>
+  </div>
+
+  <!-- ── PROFILE EDIT ── -->
+  <div class="page profile-page" id="page-profile">
+    <div class="form-card">
+      <div class="form-head">
+        <div class="form-head-icon"><i class="fas fa-user-edit"></i></div>
+        <div class="form-head-text">
+          <h2>প্রোফাইল সম্পাদনা</h2>
+          <p>আপনার তথ্য আপডেট করুন</p>
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-user" style="color:var(--primary)"></i> আপনার নাম</label>
+        <input type="text" id="prof-name" placeholder="নাম লিখুন...">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-map-marker-alt" style="color:var(--primary)"></i> আপনি এখন কোন দেশে আছেন?</label>
+        <div class="sel-wrap">
+          <select id="prof-country">
+            <option value="">-- দেশ বেছে নিন --</option>
+            <option value="Qatar">🇶🇦 Qatar</option>
+            <option value="Saudi Arabia">🇸🇦 Saudi Arabia</option>
+            <option value="UAE">🇦🇪 UAE</option>
+            <option value="Kuwait">🇰🇼 Kuwait</option>
+            <option value="Bahrain">🇧🇭 Bahrain</option>
+            <option value="Oman">🇴🇲 Oman</option>
+            <option value="Malaysia">🇲🇾 Malaysia</option>
+            <option value="Singapore">🇸🇬 Singapore</option>
+            <option value="UK">🇬🇧 UK</option>
+            <option value="USA">🇺🇸 USA</option>
+            <option value="Canada">🇨🇦 Canada</option>
+            <option value="Australia">🇦🇺 Australia</option>
+            <option value="Italy">🇮🇹 Italy</option>
+            <option value="Other">🌐 অন্যান্য</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-coins" style="color:var(--primary)"></i> মুদ্রা (Currency)</label>
+        <div class="sel-wrap">
+          <select id="prof-currency">
+            <option value="BDT">🇧🇩 BDT — বাংলাদেশি টাকা</option>
+            <option value="QAR">🇶🇦 QAR — কাতারি রিয়াল</option>
+            <option value="SAR">🇸🇦 SAR — সৌদি রিয়াল</option>
+            <option value="AED">🇦🇪 AED — দিরহাম</option>
+            <option value="KWD">🇰🇼 KWD — কুয়েতি দিনার</option>
+            <option value="MYR">🇲🇾 MYR — রিঙ্গিত</option>
+            <option value="SGD">🇸🇬 SGD — সিঙ্গাপুর ডলার</option>
+            <option value="GBP">🇬🇧 GBP — পাউন্ড</option>
+            <option value="USD">🇺🇸 USD — ডলার</option>
+          </select>
+        </div>
+      </div>
+      <button class="submit-btn profile-btn" onclick="saveProfile()">
+        <i class="fas fa-save"></i> প্রোফাইল সংরক্ষণ করুন
+      </button>
+    </div>
+    <div class="app-footer-text">&copy; <span class="yr2"></span> প্রবাসীর হিসাব | Developed by: SidMan Solution</div>
+  </div>
+
+  <!-- ── PRINT REPORT ── -->
+  <div class="page" id="page-printreport">
+    <div class="print-hero">
+      <h3>🖨️ রিপোর্ট প্রিন্ট করুন</h3>
+      <p>পিডিএফ ডাউনলোড বা প্রিন্ট করুন</p>
+    </div>
+
+    <div class="print-filter-card">
+      <div class="pfc-title"><i class="fas fa-sliders-h" style="color:#7B1FA2"></i> রিপোর্টে কী অন্তর্ভুক্ত করবেন?</div>
+      <div class="pfc-check-grid">
+        <div class="pfc-check">
+          <input type="checkbox" id="pf-income" checked>
+          <label for="pf-income">💰 মোট আয়</label>
+        </div>
+        <div class="pfc-check">
+          <input type="checkbox" id="pf-expense" checked>
+          <label for="pf-expense">💸 মোট খরচ</label>
+        </div>
+        <div class="pfc-check">
+          <input type="checkbox" id="pf-remit" checked>
+          <label for="pf-remit">🌍 মোট রেমিট্যান্স</label>
+        </div>
+        <div class="pfc-check">
+          <input type="checkbox" id="pf-save" checked>
+          <label for="pf-save">🏦 নেট সঞ্চয়</label>
+        </div>
+      </div>
+      <div class="pfc-check" style="margin-bottom:14px">
+        <input type="checkbox" id="pf-details" checked>
+        <label for="pf-details">📋 বিস্তারিত লেনদেন তালিকা</label>
+      </div>
+
+      <div style="margin-bottom:14px">
+        <div class="pfc-title" style="margin-bottom:10px"><i class="fas fa-calendar-alt" style="color:#7B1FA2"></i> তারিখ পরিসীমা</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block">শুরুর তারিখ</label>
+            <input type="date" id="prt-from" style="padding:10px 12px;font-size:13px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);width:100%;outline:none;">
+          </div>
+          <div>
+            <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block">শেষ তারিখ</label>
+            <input type="date" id="prt-to" style="padding:10px 12px;font-size:13px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);width:100%;outline:none;">
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text3);margin-top:6px;"><i class="fas fa-info-circle"></i> খালি রাখলে সব লেনদেন অন্তর্ভুক্ত হবে</p>
+      </div>
+
+      <button class="print-gen-btn" onclick="generatePrintReport()">
+        <i class="fas fa-file-pdf"></i> রিপোর্ট তৈরি করুন ও প্রিন্ট করুন
+      </button>
+    </div>
+    <div class="app-footer-text" style="margin-top:10px">&copy; <span class="yr2"></span> প্রবাসীর হিসাব | Developed by: SidMan Solution</div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-tab active" id="nav-dashboard" onclick="navGo('dashboard',null,'nav-dashboard')">
+      <i class="fas fa-home"></i>
+      <span>হোম</span>
+    </button>
+    <button class="nav-tab" id="nav-transactions" onclick="navGo('transactions',null,'nav-transactions')">
+      <i class="fas fa-list"></i>
+      <span>লেনদেন</span>
+    </button>
+    <button class="nav-fab" onclick="navGo('income')" title="আয় যোগ করুন">
+      <i class="fas fa-plus"></i>
+    </button>
+    <button class="nav-tab" id="nav-report" onclick="navGo('report',null,'nav-report')">
+      <i class="fas fa-chart-pie"></i>
+      <span>রিপোর্ট</span>
+    </button>
+    <button class="nav-tab" id="nav-settings" onclick="openSidebar()">
+      <i class="fas fa-bars"></i>
+      <span>মেনু</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════ EDIT MODAL ══════════════════════════════ -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-head-icon" id="editModalIcon"><i class="fas fa-edit"></i></div>
+      <div class="modal-head-text">
+        <h3 id="editModalTitle">লেনদেন সম্পাদনা</h3>
+        <p id="editModalSub">তথ্য পরিবর্তন করুন</p>
+      </div>
+      <button class="modal-close" onclick="closeEditModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="editModalBody"></div>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeEditModal()">বাতিল</button>
+      <button class="modal-save" onclick="saveEdit()"><i class="fas fa-save"></i> সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastBox"></div>
+
+<!-- Hidden print area -->
+<div id="print-area" style="display:none;"></div>
+
+<script>
+// ─── State ───
+let txns = JSON.parse(localStorage.getItem('ph_txns') || '[]');
+let user = JSON.parse(localStorage.getItem('ph_user') || 'null');
+let filter = 'all';
+let curPage = 'dashboard';
+let editId = null;
+let reportFrom = null;
+let reportTo = null;
+
+// ─── Boot ───
+document.addEventListener('DOMContentLoaded', () => {
+  const yr = new Date().getFullYear();
+  document.getElementById('yr').textContent = yr;
+  document.querySelectorAll('.yr2').forEach(el => el.textContent = yr);
+  setDates();
+  const dark = localStorage.getItem('ph_dark') === 'true';
+  if (dark) applyDark(true);
+  if (user) {
+    document.getElementById('onboarding').classList.add('hidden');
+    document.getElementById('onboarding').style.display = 'none';
+    initApp();
+  }
+});
+
+function setDates() {
+  const today = new Date().toISOString().split('T')[0];
+  ['inc-date','exp-date','rem-date'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = today;
+  });
+}
+
+// ─── Onboarding ───
+function startApp() {
+  const name = document.getElementById('ob-name').value.trim();
+  const country = document.getElementById('ob-country').value;
+  const currency = document.getElementById('ob-currency').value;
+  if (!name) return toast('আপনার নাম লিখুন!', 'error');
+  if (!country) return toast('দেশ বেছে নিন!', 'error');
+  user = { name, country, currency };
+  localStorage.setItem('ph_user', JSON.stringify(user));
+  document.getElementById('onboarding').classList.add('hidden');
+  setTimeout(() => {
+    document.getElementById('onboarding').style.display = 'none';
+    initApp();
+  }, 400);
+}
+
+function initApp() {
+  const app = document.getElementById('app');
+  app.classList.add('visible');
+  updateUserUI();
+  render();
+  toast('স্বাগতম, ' + user.name + '! 👋', 'success');
+}
+
+function updateUserUI() {
+  document.getElementById('sb-name').textContent = user.name;
+  document.getElementById('sb-country').textContent = user.country;
+  document.getElementById('sb-currency').textContent = user.currency;
+  document.getElementById('hdr-greeting').textContent = 'স্বাগতম, ' + user.name;
+}
+
+// ─── Sidebar ───
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sbOverlay').classList.add('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sbOverlay').classList.remove('open');
+}
+
+// ─── Navigation ───
+function navGo(page, sideEl, navId) {
+  closeSidebar();
+  curPage = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (sideEl) sideEl.classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if (navId) document.getElementById(navId)?.classList.add('active');
+  renderPage(page);
+  window.scrollTo(0, 0);
+}
+
+function renderPage(page) {
+  if (page === 'dashboard') renderDash();
+  else if (page === 'transactions') renderAllTxns();
+  else if (page === 'report') renderReport();
+  else if (page === 'profile') loadProfileForm();
+}
+
+// ─── Dark Mode ───
+function toggleDark() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  applyDark(!isDark);
+  localStorage.setItem('ph_dark', !isDark);
+}
+function applyDark(on) {
+  document.documentElement.setAttribute('data-theme', on ? 'dark' : 'light');
+  const sw = document.getElementById('darkToggle');
+  if (sw) { if (on) sw.classList.add('on'); else sw.classList.remove('on'); }
+}
+
+// ─── Add Transactions ───
+function addIncome() {
+  const amount = parseFloat(document.getElementById('inc-amount').value);
+  const source = document.getElementById('inc-source').value.trim();
+  const date = document.getElementById('inc-date').value;
+  const note = document.getElementById('inc-note').value.trim();
+  if (!amount || amount <= 0) return toast('পরিমাণ সঠিকভাবে লিখুন!', 'error');
+  if (!source) return toast('আয়ের উৎস লিখুন!', 'error');
+  if (!date) return toast('তারিখ বেছে নিন!', 'error');
+  txns.unshift({ id: Date.now(), type: 'income', amount, label: source, note, date });
+  save(); render();
+  document.getElementById('inc-amount').value = '';
+  document.getElementById('inc-source').value = '';
+  document.getElementById('inc-note').value = '';
+  toast('✅ আয় সফলভাবে যোগ হয়েছে!', 'success');
+  setTimeout(() => navGo('dashboard', null, 'nav-dashboard'), 600);
+}
+
+function addExpense() {
+  const amount = parseFloat(document.getElementById('exp-amount').value);
+  const cat = document.getElementById('exp-cat').value;
+  const date = document.getElementById('exp-date').value;
+  const note = document.getElementById('exp-note').value.trim();
+  if (!amount || amount <= 0) return toast('পরিমাণ সঠিকভাবে লিখুন!', 'error');
+  if (!cat) return toast('খরচের ধরন বেছে নিন!', 'error');
+  if (!date) return toast('তারিখ বেছে নিন!', 'error');
+  txns.unshift({ id: Date.now(), type: 'expense', amount, label: cat, note, date });
+  save(); render();
+  document.getElementById('exp-amount').value = '';
+  document.getElementById('exp-cat').value = '';
+  document.getElementById('exp-note').value = '';
+  toast('✅ খরচ সফলভাবে যোগ হয়েছে!', 'success');
+  setTimeout(() => navGo('dashboard', null, 'nav-dashboard'), 600);
+}
+
+function addRemittance() {
+  const amount = parseFloat(document.getElementById('rem-amount').value);
+  const receiver = document.getElementById('rem-receiver').value.trim();
+  const method = document.getElementById('rem-method').value;
+  const date = document.getElementById('rem-date').value;
+  const note = document.getElementById('rem-note').value.trim();
+  if (!amount || amount <= 0) return toast('পরিমাণ সঠিকভাবে লিখুন!', 'error');
+  if (!receiver) return toast('প্রাপকের নাম লিখুন!', 'error');
+  if (!date) return toast('তারিখ বেছে নিন!', 'error');
+  txns.unshift({ id: Date.now(), type: 'remittance', amount, label: receiver, sub: method, note, date });
+  save(); render();
+  document.getElementById('rem-amount').value = '';
+  document.getElementById('rem-receiver').value = '';
+  document.getElementById('rem-note').value = '';
+  toast('✅ রেমিট্যান্স সফলভাবে যোগ হয়েছে!', 'success');
+  setTimeout(() => navGo('dashboard', null, 'nav-dashboard'), 600);
+}
+
+function deleteTxn(id) {
+  txns = txns.filter(t => t.id !== id);
+  save(); render();
+  renderAllTxns();
+  toast('🗑️ লেনদেন মুছে ফেলা হয়েছে', 'info');
+}
+
+function clearAll() {
+  if (!txns.length) return toast('কোনো লেনদেন নেই!', 'info');
+  if (confirm('সব লেনদেন মুছে ফেলতে চান?')) {
+    txns = []; save(); render(); renderReport();
+    toast('🗑️ সব লেনদেন মুছে ফেলা হয়েছে', 'info');
+  }
+}
+
+function setFilter(f, el) {
+  filter = f;
+  document.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderAllTxns();
+}
+
+// ─── EDIT MODAL ───
+function openEditModal(id) {
+  const t = txns.find(x => x.id === id);
+  if (!t) return;
+  editId = id;
+  const modal = document.getElementById('editModal');
+  const icon = document.getElementById('editModalIcon');
+  const title = document.getElementById('editModalTitle');
+  const sub = document.getElementById('editModalSub');
+  const body = document.getElementById('editModalBody');
+
+  const iconMap = { income: 'fa-arrow-down', expense: 'fa-arrow-up', remittance: 'fa-paper-plane' };
+  const typeMap = { income: 'আয়', expense: 'খরচ', remittance: 'রেমিট্যান্স' };
+  icon.className = 'modal-head-icon ' + t.type;
+  icon.innerHTML = `<i class="fas ${iconMap[t.type]}"></i>`;
+  title.textContent = typeMap[t.type] + ' সম্পাদনা';
+  sub.textContent = 'তথ্য পরিবর্তন করুন';
+
+  let html = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div class="form-group" style="margin-bottom:0">
+        <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block"><i class="fas fa-coins"></i> পরিমাণ</label>
+        <input type="number" id="edit-amount" value="${t.amount}" min="0" inputmode="decimal"
+          style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;outline:none;font-family:'Hind Siliguri',sans-serif;">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block"><i class="fas fa-calendar"></i> তারিখ</label>
+        <input type="date" id="edit-date" value="${t.date}"
+          style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;outline:none;font-family:'Hind Siliguri',sans-serif;">
+      </div>
+    </div>`;
+
+  if (t.type === 'income') {
+    html += `<div class="form-group" style="margin-bottom:14px">
+      <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block"><i class="fas fa-tag"></i> আয়ের উৎস</label>
+      <input type="text" id="edit-label" value="${esc(t.label)}"
+        style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;outline:none;font-family:'Hind Siliguri',sans-serif;">
+    </div>`;
+  } else if (t.type === 'expense') {
+    html += `<div class="form-group" style="margin-bottom:14px">
+      <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block"><i class="fas fa-list"></i> খরচের ধরন</label>
+      <div style="position:relative;">
+        <select id="edit-label" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;outline:none;font-family:'Hind Siliguri',sans-serif;-webkit-appearance:none;appearance:none;padding-right:36px;">
+          <option value="🍽️ খাবার" ${t.label==='🍽️ খাবার'?'selected':''}>🍽️ খাবার</option>
+          <option value="🏠 ভাড়া" ${t.label==='🏠 ভাড়া'?'selected':''}>🏠 ভাড়া</option>
+          <option value="🚗 যানবাহন" ${t.label==='🚗 যানবাহন'?'selected':''}>🚗 যানবাহন</option>
+          <option value="💊 চিকিৎসা" ${t.label==='💊 চিকিৎসা'?'selected':''}>💊 চিকিৎসা</option>
+          <option value="💡 ইউটিলিটি" ${t.label==='💡 ইউটিলিটি'?'selected':''}>💡 ইউটিলিটি</option>
+          <option value="📱 মোবাইল" ${t.label==='📱 মোবাইল'?'selected':''}>📱 মোবাইল</option>
+          <option value="👕 পোশাক" ${t.label==='👕 পোশাক'?'selected':''}>👕 পোশাক</option>
+          <option value="📦 অন্যান্য" ${t.label==='📦 অন্যান্য'?'selected':''}>📦 অন্যান্য</option>
+        </select>
+        <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:11px;pointer-events:none;">&#xf078;</span>
+      </div>
+    </div>`;
+  } else if (t.type === 'remittance') {
+    html += `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+      <div>
+        <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block"><i class="fas fa-user"></i> প্রাপকের নাম</label>
+        <input type="text" id="edit-label" value="${esc(t.label)}"
+          style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;outline:none;font-family:'Hind Siliguri',sans-serif;">
+      </div>
+      <div>
+        <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block"><i class="fas fa-university"></i> মাধ্যম</label>
+        <div style="position:relative;">
+          <select id="edit-sub" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;outline:none;font-family:'Hind Siliguri',sans-serif;-webkit-appearance:none;appearance:none;padding-right:36px;">
+            <option value="Bank" ${t.sub==='Bank'?'selected':''}>🏦 ব্যাংক</option>
+            <option value="bKash" ${t.sub==='bKash'?'selected':''}>📱 bKash</option>
+            <option value="Nagad" ${t.sub==='Nagad'?'selected':''}>📱 Nagad</option>
+            <option value="Rocket" ${t.sub==='Rocket'?'selected':''}>📱 Rocket</option>
+            <option value="Western Union" ${t.sub==='Western Union'?'selected':''}>💱 Western Union</option>
+            <option value="Other" ${t.sub==='Other'?'selected':''}>📦 অন্যান্য</option>
+          </select>
+          <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:11px;pointer-events:none;">&#xf078;</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  html += `<div class="form-group" style="margin-bottom:0">
+    <label style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:6px;display:block"><i class="fas fa-sticky-note"></i> নোট (ঐচ্ছিক)</label>
+    <input type="text" id="edit-note" value="${esc(t.note || '')}" placeholder="অতিরিক্ত তথ্য..."
+      style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:14px;outline:none;font-family:'Hind Siliguri',sans-serif;">
+  </div>`;
+
+  body.innerHTML = html;
+  modal.classList.add('open');
+}
+
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('open');
+  editId = null;
+}
+
+function saveEdit() {
+  if (!editId) return;
+  const t = txns.find(x => x.id === editId);
+  if (!t) return;
+
+  const amount = parseFloat(document.getElementById('edit-amount')?.value);
+  const date = document.getElementById('edit-date')?.value;
+  const label = document.getElementById('edit-label')?.value?.trim();
+  const note = document.getElementById('edit-note')?.value?.trim() || '';
+
+  if (!amount || amount <= 0) return toast('পরিমাণ সঠিকভাবে লিখুন!', 'error');
+  if (!date) return toast('তারিখ বেছে নিন!', 'error');
+  if (!label) return toast('তথ্য পূরণ করুন!', 'error');
+
+  t.amount = amount;
+  t.date = date;
+  t.label = label;
+  t.note = note;
+  if (t.type === 'remittance') {
+    const sub = document.getElementById('edit-sub')?.value;
+    if (sub) t.sub = sub;
+  }
+
+  save(); render(); renderAllTxns();
+  closeEditModal();
+  toast('✅ লেনদেন সফলভাবে আপডেট হয়েছে!', 'success');
+}
+
+// ─── Profile Edit ───
+function loadProfileForm() {
+  if (!user) return;
+  document.getElementById('prof-name').value = user.name;
+  document.getElementById('prof-country').value = user.country;
+  document.getElementById('prof-currency').value = user.currency;
+}
+
+function saveProfile() {
+  const name = document.getElementById('prof-name').value.trim();
+  const country = document.getElementById('prof-country').value;
+  const currency = document.getElementById('prof-currency').value;
+  if (!name) return toast('নাম লিখুন!', 'error');
+  if (!country) return toast('দেশ বেছে নিন!', 'error');
+  user = { name, country, currency };
+  localStorage.setItem('ph_user', JSON.stringify(user));
+  updateUserUI();
+  render();
+  toast('✅ প্রোফাইল সফলভাবে আপডেট হয়েছে!', 'success');
+  setTimeout(() => navGo('dashboard', null, 'nav-dashboard'), 700);
+}
+
+// ─── Report Filter ───
+function applyReportFilter() {
+  const from = document.getElementById('rpt-from').value;
+  const to = document.getElementById('rpt-to').value;
+  if (from && to && from > to) return toast('শুরুর তারিখ শেষ তারিখের পরে হতে পারে না!', 'error');
+  reportFrom = from || null;
+  reportTo = to || null;
+  renderReport();
+  if (from || to) {
+    const fStr = from ? fmtDate(from) : 'শুরু';
+    const tStr = to ? fmtDate(to) : 'এখন';
+    toast('📅 ' + fStr + ' থেকে ' + tStr, 'info');
+  }
+}
+
+function resetReportFilter() {
+  document.getElementById('rpt-from').value = '';
+  document.getElementById('rpt-to').value = '';
+  reportFrom = null;
+  reportTo = null;
+  renderReport();
+  toast('🔄 ফিল্টার রিসেট হয়েছে', 'info');
+}
+
+function getFilteredTxns() {
+  if (!reportFrom && !reportTo) return txns;
+  return txns.filter(t => {
+    if (reportFrom && t.date < reportFrom) return false;
+    if (reportTo && t.date > reportTo) return false;
+    return true;
+  });
+}
+
+// ─── Print Report ───
+function generatePrintReport() {
+  const incl_income = document.getElementById('pf-income').checked;
+  const incl_expense = document.getElementById('pf-expense').checked;
+  const incl_remit = document.getElementById('pf-remit').checked;
+  const incl_save = document.getElementById('pf-save').checked;
+  const incl_details = document.getElementById('pf-details').checked;
+  const fromDate = document.getElementById('prt-from').value;
+  const toDate = document.getElementById('prt-to').value;
+
+  if (fromDate && toDate && fromDate > toDate) return toast('শুরুর তারিখ শেষ তারিখের পরে হতে পারে না!', 'error');
+
+  let filteredTxns = txns;
+  if (fromDate || toDate) {
+    filteredTxns = txns.filter(t => {
+      if (fromDate && t.date < fromDate) return false;
+      if (toDate && t.date > toDate) return false;
+      return true;
+    });
+  }
+
+  const cur = user ? currSym(user.currency) : '৳';
+  const inc = filteredTxns.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  const exp = filteredTxns.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  const rem = filteredTxns.filter(t=>t.type==='remittance').reduce((s,t)=>s+t.amount,0);
+  const net = inc - exp - rem;
+  const incCnt = filteredTxns.filter(t=>t.type==='income').length;
+  const expCnt = filteredTxns.filter(t=>t.type==='expense').length;
+  const remCnt = filteredTxns.filter(t=>t.type==='remittance').length;
+
+  const periodText = (fromDate || toDate)
+    ? (fromDate ? fmtDate(fromDate) : 'শুরু') + ' — ' + (toDate ? fmtDate(toDate) : 'আজ পর্যন্ত')
+    : 'সকল সময়';
+
+  const now = new Date();
+  const printDate = now.toLocaleDateString('bn-BD', { day:'numeric', month:'long', year:'numeric' });
+
+  let detailsHTML = '';
+  if (incl_details && filteredTxns.length > 0) {
+    const iconMap = { income: '💰', expense: '💸', remittance: '🌍' };
+    const typeMap = { income: 'আয়', expense: 'খরচ', remittance: 'রেমিট্যান্স' };
+    const signMap = { income: '+', expense: '−', remittance: '−' };
+    const colorMap = { income: '#00953E', expense: '#C62828', remittance: '#1565C0' };
+
+    const rows = filteredTxns.map((t,i) => `
+      <tr style="background:${i%2===0?'#F9FAFB':'#FFFFFF'}">
+        <td style="padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#374151;">${fmtDate(t.date)}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;">${iconMap[t.type]} ${typeMap[t.type]}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#374151;">${esc(t.label)}${t.sub ? ' · '+esc(t.sub) : ''}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;color:#6B7280;">${esc(t.note||'—')}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid #E5E7EB;font-size:12px;font-weight:700;color:${colorMap[t.type]};text-align:right;">${signMap[t.type]}${cur}${fmt(t.amount)}</td>
+      </tr>`).join('');
+
+    detailsHTML = `
+      <div style="margin-top:24px;">
+        <h3 style="font-size:14px;font-weight:700;color:#1A2340;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #E3F2FD;">📋 বিস্তারিত লেনদেন তালিকা (${filteredTxns.length} টি)</h3>
+        <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;">
+          <thead>
+            <tr style="background:#1565C0;color:#fff;">
+              <th style="padding:10px;text-align:left;font-size:12px;font-weight:600;">তারিখ</th>
+              <th style="padding:10px;text-align:left;font-size:12px;font-weight:600;">ধরন</th>
+              <th style="padding:10px;text-align:left;font-size:12px;font-weight:600;">বিবরণ</th>
+              <th style="padding:10px;text-align:left;font-size:12px;font-weight:600;">নোট</th>
+              <th style="padding:10px;text-align:right;font-size:12px;font-weight:600;">পরিমাণ</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  const summaryCards = [];
+  if (incl_income) summaryCards.push(`
+    <div style="background:#E8F5E9;border-radius:10px;padding:14px 16px;border-left:4px solid #00953E;">
+      <div style="font-size:11px;color:#546E8A;font-weight:600;margin-bottom:4px;">💰 মোট আয়</div>
+      <div style="font-size:20px;font-weight:900;color:#00953E;font-family:Arial,sans-serif;">${cur}${fmt(inc)}</div>
+      <div style="font-size:10px;color:#90A4AE;margin-top:3px;">${incCnt} টি লেনদেন</div>
+    </div>`);
+  if (incl_expense) summaryCards.push(`
+    <div style="background:#FFEBEE;border-radius:10px;padding:14px 16px;border-left:4px solid #C62828;">
+      <div style="font-size:11px;color:#546E8A;font-weight:600;margin-bottom:4px;">💸 মোট খরচ</div>
+      <div style="font-size:20px;font-weight:900;color:#C62828;font-family:Arial,sans-serif;">${cur}${fmt(exp)}</div>
+      <div style="font-size:10px;color:#90A4AE;margin-top:3px;">${expCnt} টি লেনদেন</div>
+    </div>`);
+  if (incl_remit) summaryCards.push(`
+    <div style="background:#E3F2FD;border-radius:10px;padding:14px 16px;border-left:4px solid #1565C0;">
+      <div style="font-size:11px;color:#546E8A;font-weight:600;margin-bottom:4px;">🌍 মোট রেমিট্যান্স</div>
+      <div style="font-size:20px;font-weight:900;color:#1565C0;font-family:Arial,sans-serif;">${cur}${fmt(rem)}</div>
+      <div style="font-size:10px;color:#90A4AE;margin-top:3px;">${remCnt} টি লেনদেন</div>
+    </div>`);
+  if (incl_save) summaryCards.push(`
+    <div style="background:#FFF8E1;border-radius:10px;padding:14px 16px;border-left:4px solid #FFB300;">
+      <div style="font-size:11px;color:#546E8A;font-weight:600;margin-bottom:4px;">🏦 নেট সঞ্চয়</div>
+      <div style="font-size:20px;font-weight:900;color:${net>=0?'#FFB300':'#C62828'};font-family:Arial,sans-serif;">${net>=0?'':'-'}${cur}${fmt(Math.abs(net))}</div>
+      <div style="font-size:10px;color:#90A4AE;margin-top:3px;">আয় − খরচ − রেমিট্যান্স</div>
+    </div>`);
+
+  const colCount = summaryCards.length <= 2 ? summaryCards.length : 2;
+  const summaryGrid = `<div style="display:grid;grid-template-columns:repeat(${colCount},1fr);gap:12px;margin-bottom:24px;">${summaryCards.join('')}</div>`;
+
+  const printContent = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>প্রবাসীর হিসাব — আর্থিক রিপোর্ট</title>
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+          font-family: 'Hind Siliguri', Arial, sans-serif;
+          background: white; color: #1A2340;
+          padding: 20mm; font-size: 13px;
+          max-width: 210mm;
+        }
+        @media print {
+          body { padding: 15mm; }
+          @page { size: A4; margin: 15mm; }
+        }
+      </style>
+    </head>
+    <body>
+      <!-- HEADER -->
+      <div style="background:linear-gradient(135deg,#0D47A1,#1565C0);border-radius:12px;padding:24px;color:#fff;margin-bottom:24px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:24px;font-weight:900;margin-bottom:4px;">🌍 প্রবাসীর হিসাব</div>
+            <div style="font-size:13px;opacity:0.8;">আর্থিক রিপোর্ট</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:14px;font-weight:700;">${esc(user.name)}</div>
+            <div style="font-size:12px;opacity:0.75;margin-top:3px;">📍 ${esc(user.country)} | 💰 ${esc(user.currency)}</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.2);display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-size:12px;opacity:0.85;">📅 সময়কাল: <strong>${periodText}</strong></div>
+          <div style="font-size:11px;opacity:0.7;">প্রিন্ট তারিখ: ${printDate}</div>
+        </div>
+      </div>
+
+      <!-- SUMMARY -->
+      ${summaryGrid}
+
+      <!-- DETAILS -->
+      ${detailsHTML}
+
+      <!-- FOOTER -->
+      <div style="margin-top:30px;padding-top:16px;border-top:1px solid #E5E7EB;text-align:center;">
+        <div style="font-size:11px;color:#90A4AE;">© ${new Date().getFullYear()} প্রবাসীর হিসাব | Developed by: SidMan Solution</div>
+        <div style="font-size:10px;color:#B0BEC5;margin-top:4px;">এই রিপোর্টটি স্বয়ংক্রিয়ভাবে তৈরি করা হয়েছে</div>
+      </div>
+    </body>
+    </html>`;
+
+  const win = window.open('', '_blank', 'width=800,height=900');
+  if (!win) return toast('পপআপ ব্লক হয়েছে! ব্রাউজার সেটিংস চেক করুন।', 'error');
+  win.document.write(printContent);
+  win.document.close();
+  win.onload = () => {
+    setTimeout(() => {
+      win.print();
+    }, 500);
+  };
+  toast('📄 রিপোর্ট তৈরি হচ্ছে...', 'info');
+}
+
+// ─── Save ───
+function save() { localStorage.setItem('ph_txns', JSON.stringify(txns)); }
+
+// ─── Render ───
+function render() {
+  renderDash();
+  if (curPage === 'transactions') renderAllTxns();
+  if (curPage === 'report') renderReport();
+}
+
+function renderDash() {
+  const inc = sum('income'), exp = sum('expense'), rem = sum('remittance');
+  const sv = inc - exp - rem;
+  const cur = user ? (currSym(user.currency)) : '৳';
+  document.getElementById('dash-savings').innerHTML = `<span class="hero-currency">${cur}</span>${fmt(sv)}`;
+  document.getElementById('dash-inc').textContent = cur + fmt(inc);
+  document.getElementById('dash-exp').textContent = cur + fmt(exp);
+  document.getElementById('dash-rem').textContent = cur + fmt(rem);
+  const recent = txns.slice(0, 5);
+  document.getElementById('dash-txn-list').innerHTML = recent.length ? recent.map(t => txnHTML(t, false)).join('') : emptyHTML();
+}
+
+function renderAllTxns() {
+  const filtered = filter === 'all' ? txns : txns.filter(t => t.type === filter);
+  document.getElementById('all-txn-list').innerHTML = filtered.length ? filtered.map(t => txnHTML(t, true)).join('') : emptyHTML();
+}
+
+function renderReport() {
+  const ft = getFilteredTxns();
+  const inc = ft.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+  const exp = ft.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  const rem = ft.filter(t=>t.type==='remittance').reduce((s,t)=>s+t.amount,0);
+  const net = inc - exp - rem;
+  const cur = user ? currSym(user.currency) : '৳';
+  const incCnt = ft.filter(t=>t.type==='income').length;
+  const expCnt = ft.filter(t=>t.type==='expense').length;
+  const remCnt = ft.filter(t=>t.type==='remittance').length;
+  document.getElementById('rpt-income').textContent = cur + fmt(inc);
+  document.getElementById('rpt-expense').textContent = cur + fmt(exp);
+  document.getElementById('rpt-remit').textContent = cur + fmt(rem);
+  document.getElementById('rpt-save').textContent = cur + fmt(net);
+  document.getElementById('rpt-inc-cnt').textContent = incCnt + ' টি';
+  document.getElementById('rpt-exp-cnt').textContent = expCnt + ' টি';
+  document.getElementById('rpt-rem-cnt').textContent = remCnt + ' টি';
+  document.getElementById('rpt-txn-cnt').textContent = ft.length + ' টি মোট';
+
+  const badge = document.getElementById('rpt-period-badge');
+  if (reportFrom || reportTo) {
+    const f = reportFrom ? fmtDate(reportFrom) : 'শুরু';
+    const t = reportTo ? fmtDate(reportTo) : 'আজ';
+    badge.textContent = f + ' — ' + t;
+  } else {
+    badge.textContent = 'সব সময়';
+  }
+}
+
+// ─── HTML Builders ───
+const icons = { income: 'fa-arrow-down', expense: 'fa-arrow-up', remittance: 'fa-paper-plane' };
+const labels = { income: 'আয়', expense: 'খরচ', remittance: 'রেমিট্যান্স' };
+const signs = { income: '+', expense: '−', remittance: '−' };
+
+function txnHTML(t, showActions) {
+  const cur = user ? currSym(user.currency) : '৳';
+  const actionBtns = showActions ? `
+    <div class="txn-actions">
+      <button class="edit-btn" onclick="openEditModal(${t.id})" title="সম্পাদনা"><i class="fas fa-edit"></i></button>
+      <button class="del-btn" onclick="deleteTxn(${t.id})" title="মুছুন"><i class="fas fa-trash"></i></button>
+    </div>` : `
+    <div class="txn-actions">
+      <button class="del-btn" onclick="deleteTxn(${t.id})" title="মুছুন"><i class="fas fa-trash"></i></button>
+    </div>`;
+  return `<div class="txn-item">
+    <div class="txn-ico ${t.type}"><i class="fas ${icons[t.type]}"></i></div>
+    <div class="txn-body">
+      <div class="txn-name">${esc(t.label)}${t.sub ? ' · ' + esc(t.sub) : ''}</div>
+      <div class="txn-date">${fmtDate(t.date)}${t.note ? ' · ' + esc(t.note) : ''}</div>
+    </div>
+    <div class="txn-right">
+      <span class="txn-amt ${t.type}">${signs[t.type]}${cur}${fmt(t.amount)}</span>
+      <span class="txn-badge ${t.type}">${labels[t.type]}</span>
+    </div>
+    ${actionBtns}
+  </div>`;
+}
+
+function emptyHTML() {
+  return `<div class="empty-state"><span class="ei">📭</span><p>কোনো লেনদেন পাওয়া যায়নি</p></div>`;
+}
+
+// ─── Utils ───
+function sum(type) { return txns.filter(t => t.type === type).reduce((s, t) => s + t.amount, 0); }
+function fmt(n) { return Math.abs(n).toLocaleString('en-IN'); }
+function fmtDate(d) {
+  if (!d) return '';
+  const dt = new Date(d + 'T00:00:00');
+  return dt.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function currSym(c) {
+  const map = { BDT:'৳', QAR:'﷼', SAR:'﷼', AED:'د.إ', KWD:'د.ك', MYR:'RM ', SGD:'S$', GBP:'£', USD:'$', OMR:'﷼', BHD:'BD ' };
+  return map[c] || c + ' ';
+}
+
+// ─── Toast ───
+function toast(msg, type = 'success') {
+  const c = document.getElementById('toastBox');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
+
+// Close modal on overlay click
+document.getElementById('editModal').addEventListener('click', function(e) {
+  if (e.target === this) closeEditModal();
+});
+</script>
+</body>
+</html>

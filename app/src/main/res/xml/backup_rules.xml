@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full backup rules (Android 11 and below). The app's data is private and portable. -->
+<full-backup-content>
+    <include domain="database" path="probashir_hisab.db" />
+    <include domain="sharedpref" path="ph_prefs.xml" />
+</full-backup-content>

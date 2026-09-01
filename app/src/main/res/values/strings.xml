@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">প্রবাসীর হিসাব</string>
+    <string name="app_tagline">আপনার আয় ও খরচ সহজে ট্র্যাক করুন</string>
+    <string name="developer_line">© %1$s প্রবাসীর হিসাব | Developed by: SidMan Solution</string>
+</resources>
